@@ -2,6 +2,7 @@
 """Проверка HTTPS, HTTP-заголовков и cookie на указанных страницах."""
 
 import argparse
+import logging
 import http.client
 import json
 import math
@@ -18,6 +19,7 @@ from urllib.parse import SplitResult, quote, urljoin, urlsplit
 from urllib.request import HTTPSHandler, HTTPRedirectHandler, OpenerDirector, Request, build_opener
 
 
+TRACE = logging.getLogger("portswigger.run.baseline")
 SESSION_NAMES = frozenset({
     "phpsessid", "jsessionid", "asp.net_sessionid", "connect.sid", "sessionid",
     "session", "__host-session", "__secure-session",
@@ -224,6 +226,7 @@ def inspect(target: SplitResult, opener: OpenerDirector, timeout: float, session
             detail = "Истекло время ожидания ответа."
         else:
             detail = f"Соединение не проверено ({type(reason).__name__}). Проверь URL, DNS и доступ из сети."
+        TRACE.info(detail, exc_info=True, extra={"phase": "HTTP"})
         return Report(shown_url, chain, [Check("Соединение", "ERROR", detail)])
 
     http_status = "PASS" if 200 <= status < 300 else "REVIEW" if status < 500 else "ERROR"
@@ -273,6 +276,7 @@ def main(argv: list[str] | None = None, *, prog: str | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=8, help="Таймаут одного запроса в секундах.")
     parser.add_argument("--out", type=Path, default=Path("logs/baseline"), help="Каталог JSON и Markdown отчётов.")
     args = parser.parse_args(argv)
+    TRACE.info("Проверяю параметры подключения", extra={"phase": "Настройки", "progress": True})
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout должен быть положительным числом.")
     urls = args.urls
@@ -299,15 +303,26 @@ def main(argv: list[str] | None = None, *, prog: str | None = None) -> int:
         parser.error("Не удалось загрузить сертификаты TLS. Проверь путь и формат PEM.")
     opener = build_opener(InspectRedirects(), HTTPSHandler(context=ssl_context))
     names = SESSION_NAMES.union(name.strip().lower() for name in args.session_cookie)
-    reports = [inspect(target, opener, args.timeout, names) for target in targets]
+    reports = []
+    for number, target in enumerate(targets, 1):
+        TRACE.info("Запрос %s/%s · %s", number, len(targets), target.hostname,
+                   extra={"phase": "HTTP", "progress": True})
+        report = inspect(target, opener, args.timeout, names)
+        reports.append(report)
+        TRACE.info("Коды HTTP: %s", report.http_chain or "ответ отсутствует", extra={"phase": "Анализ"})
+        for check in report.checks:
+            TRACE.debug("%s · %s", check.status, check.name)
     for report in reports:
         print(report.url)
         for check in report.checks:
             print(f"  {check.status:<8} {check.name} — {check.detail}")
     try:
+        TRACE.info("Сохраняю JSON и Markdown", extra={"phase": "Запись", "progress": True})
         for path in save_reports(reports, args.out):
+            TRACE.info("Отчёт: %s", path)
             print(path)
     except OSError:
+        TRACE.info("Не удалось сохранить отчёт.", exc_info=True)
         print("Не удалось сохранить отчёт. Проверь доступ к каталогу --out.", file=sys.stderr)
         return 2
     statuses = {check.status for report in reports for check in report.checks}

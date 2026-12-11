@@ -1,0 +1,14 @@
+{
+  "id": "5.2",
+  "title": "Обход ограничений загрузки через подмену заголовка Content-Type (в оглавлении report1 переставлена с 5.3)",
+  "topic": "file-upload",
+  "purpose": "Проверка формата загружаемого файла и формирования имени на сервере.",
+  "steps": [
+    "Прочитай валидатор и выясни, каким способом он определяет формат по содержимому.",
+    "Проследи формирование имени и места хранения от приёма до сохранения файла.",
+    "Отметь, какой детектор формата применяется независимо от заголовка Content-Type."
+  ],
+  "done_when": "тип проверяется на сервере, а имя хранения генерируется независимо от клиентского имени.",
+  "reference": "https://portswigger.net/web-security/file-upload/lab-file-upload-web-shell-upload-via-content-type-restriction-bypass",
+  "lab": "Web shell upload via Content-Type restriction bypass"
+}

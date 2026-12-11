@@ -1,0 +1,13 @@
+{
+  "id": "site-18",
+  "title": "Clickjacking",
+  "topic": "clickjacking",
+  "purpose": "Ревью политики встраивания страниц.",
+  "steps": [
+    "В сохранённом штатном HTML-ответе найди Content-Security-Policy и директиву frame-ancestors.",
+    "Сверь разрешённых родителей с требованиями страницы и прокси. Для старых клиентов сверь X-Frame-Options, если он предусмотрен."
+  ],
+  "done_when": "чувствительные страницы встраиваются только утверждёнными источниками или запрещают встраивание.",
+  "reference": "https://portswigger.net/web-security/clickjacking",
+  "reference_labs": 5
+}

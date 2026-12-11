@@ -1,0 +1,14 @@
+{
+  "id": "6.19",
+  "title": "Отражённый XSS в строке JavaScript с кодированием",
+  "topic": "xss",
+  "purpose": "Ревью передачи данных из шаблона в JavaScript.",
+  "steps": [
+    "Найди вставку пользовательского значения в шаблон и проследи её до браузера.",
+    "Проверь передачу данных через безопасный сериализатор или отдельный JSON-ответ. Сверь отсутствие динамических строк в обработчиках событий.",
+    "Сверь контекст HTML и JavaScript в месте вывода данных."
+  ],
+  "done_when": "пользовательские значения обрабатываются как данные без включения в исполняемый исходник.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascript-string-angle-brackets-double-quotes-encoded-single-quotes-escaped",
+  "lab": "Reflected XSS into a JavaScript string with angle brackets and double quotes HTML-encoded and single quotes escaped"
+}

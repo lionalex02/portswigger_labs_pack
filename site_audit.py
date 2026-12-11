@@ -46,7 +46,7 @@ def split_csv_args(values: list[str] | None) -> list[str]:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Modular defensive site-audit framework organized by PortSwigger topics.",
-        epilog="Commands: baseline, crawl, check, guide. Use a command with --help for its options.",
+        epilog="Commands: menu, lab, crawl, guide. Use a command with --help for its options.",
     )
     parser.add_argument(
         "--config",
@@ -133,16 +133,39 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    if argv and argv[0] == "baseline":
+def run_command(argv: list[str]) -> int:
+    command = argv[0]
+    if command == "baseline":
         from site_baseline import main as baseline_main
 
         return baseline_main(argv[1:], prog="site_audit.py baseline")
-    if argv and argv[0] in {"crawl", "check", "guide"}:
-        from site_diagnostics import main as diagnostics_main
+    if command == "tasks":
+        from site_checker.task_cli import main as task_main
 
-        return diagnostics_main(argv, prog="site_audit.py")
+        return task_main(argv[1:], prog="site_audit.py tasks")
+
+    from site_diagnostics import main as diagnostics_main
+
+    return diagnostics_main(argv, prog="site_audit.py")
+
+
+def main(argv: list[str] | None = None) -> int:
+    from site_checker.run_console import run_logged, show_menu
+
+    argv = sys.argv[1:] if argv is None else argv
+    if argv == ["menu"] or (not argv and sys.stdin.isatty() and sys.stdout.isatty()):
+        return show_menu(main)
+    if argv and argv[0] == "menu":
+        parser = argparse.ArgumentParser(prog="site_audit.py menu", description="Интерактивное меню проверок")
+        parser.parse_args(argv[1:])
+        return show_menu(main)
+    if argv and argv[0] in {"lab", "baseline", "crawl", "check", "guide", "tasks"}:
+        if "--help" in argv or "-h" in argv:
+            return run_command(argv)
+        label = argv[0]
+        if label == "tasks" and len(argv) > 1 and argv[1] in {"list", "show", "run", "serve", "self-test"}:
+            label = f"tasks-{argv[1]}"
+        return run_logged(label, lambda: run_command(argv))
 
     parser = build_parser()
     args = parser.parse_args(argv)

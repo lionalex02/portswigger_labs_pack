@@ -1,0 +1,14 @@
+{
+  "id": "6.21",
+  "title": "Отражённый XSS в JavaScript с кодированием угловых скобок",
+  "topic": "xss",
+  "purpose": "Ревью передачи данных из шаблона в JavaScript.",
+  "steps": [
+    "Найди вставку пользовательского значения в шаблон и проследи её до браузера.",
+    "Проверь передачу данных через безопасный сериализатор или отдельный JSON-ответ. Сверь отсутствие динамических строк в обработчиках событий.",
+    "Проверь механизм передачи данных в скрипт из серверного шаблона."
+  ],
+  "done_when": "пользовательские значения обрабатываются как данные без включения в исполняемый исходник.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascript-string-angle-brackets-html-encoded",
+  "lab": "Reflected XSS into a JavaScript string with angle brackets HTML encoded"
+}

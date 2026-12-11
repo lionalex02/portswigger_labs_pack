@@ -1,0 +1,14 @@
+{
+  "id": "2.8",
+  "title": "Определение типа и версии базы данных (Oracle)",
+  "topic": "sql-injection",
+  "purpose": "Ревью информации о СУБД в публичном ответе.",
+  "steps": [
+    "Просмотри сериализацию ошибок и привилегии роли приложения по локальному описанию БД.",
+    "Сверь публичную схему ответа с серверным журналом по существующему примеру ошибки.",
+    "Сверь маскирование названия и версии Oracle в журналировании исключений."
+  ],
+  "done_when": "версия, структура базы и диагностические детали отсутствуют в публичном ответе.",
+  "reference": "https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-oracle",
+  "lab": "SQL injection attack, querying the database type and version on Oracle"
+}

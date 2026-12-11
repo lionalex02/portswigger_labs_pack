@@ -1,0 +1,14 @@
+{
+  "id": "6.8",
+  "title": "DOM XSS в выражении AngularJS",
+  "topic": "xss",
+  "purpose": "Ревью границы компиляции клиентского шаблона.",
+  "steps": [
+    "Найди места компиляции шаблона и источник передаваемого текста.",
+    "Сверь версии библиотек и проверь, что строки пользователя передаются как данные для готового шаблона.",
+    "Найди место, где AngularJS получает шаблон, и сверь статический источник шаблона."
+  ],
+  "done_when": "приложение компилирует только собственные шаблоны и использует поддерживаемые зависимости.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-angularjs-expression",
+  "lab": "DOM XSS in AngularJS expression with angle brackets and double quotes HTML-encoded"
+}

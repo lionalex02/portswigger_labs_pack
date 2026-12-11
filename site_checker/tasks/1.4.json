@@ -1,0 +1,13 @@
+{
+  "id": "1.4",
+  "title": "Обход аутентификации через раскрытие информации",
+  "topic": "information-disclosure",
+  "purpose": "Проверка доверенной границы между прокси и приложением.",
+  "steps": [
+    "Сверь список доверенных прокси и правила преобразования заголовков в их конфигурации.",
+    "Просмотри правило доступа к административному маршруту и зафиксируй источник идентификации пользователя."
+  ],
+  "done_when": "админские права подтверждаются серверной сессией, а сведения о клиенте принимаются только от доверенного прокси.",
+  "reference": "https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-authentication-bypass",
+  "lab": "Authentication bypass via information disclosure"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "8.2",
+  "title": "CORS с доверием к Origin null",
+  "topic": "cors",
+  "purpose": "Проверка настройки CORS для непрозрачных источников.",
+  "steps": [
+    "Просмотри список разрешённых origin и значение по умолчанию в CORS middleware и на прокси.",
+    "Проверь отсутствие значения null в политике закрытых маршрутов и зафиксируй решение в конфигурационном тесте."
+  ],
+  "done_when": "закрытые API не разрешают origin null.",
+  "reference": "https://portswigger.net/web-security/cors/lab-null-origin-whitelisted-attack",
+  "lab": "CORS vulnerability with trusted null origin"
+}

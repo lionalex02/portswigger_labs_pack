@@ -1,0 +1,14 @@
+{
+  "id": "2.10",
+  "title": "Листинг содержимого базы данных (СУБД отличные от Oracle)",
+  "topic": "sql-injection",
+  "purpose": "Ревью информации о СУБД в публичном ответе.",
+  "steps": [
+    "Просмотри сериализацию ошибок и привилегии роли приложения по локальному описанию БД.",
+    "Сверь публичную схему ответа с серверным журналом по существующему примеру ошибки.",
+    "Сверь доступ роли приложения к метаданным текущей СУБД по декларации прав."
+  ],
+  "done_when": "версия, структура базы и диагностические детали отсутствуют в публичном ответе.",
+  "reference": "https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-non-oracle",
+  "lab": "SQL injection attack, listing the database contents on non-Oracle databases"
+}

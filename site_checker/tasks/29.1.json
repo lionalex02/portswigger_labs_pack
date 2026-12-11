@@ -1,0 +1,13 @@
+{
+  "id": "29.1",
+  "title": "Проверка обязательной подписи JWT",
+  "topic": "jwt-attacks",
+  "purpose": "Сверить обязательную проверку подписи JWT на сервере.",
+  "steps": [
+    "Найди настройки JWT middleware на сервере и список разрешённых алгоритмов.",
+    "По коду или существующим тестам проверь, что авторизация использует токен только после проверки подписи."
+  ],
+  "done_when": "для защищённых обработчиков сервер обязательно проверяет подпись по утверждённому ключу и алгоритму.",
+  "reference": "https://portswigger.net/web-security/jwt/lab-jwt-authentication-bypass-via-unverified-signature",
+  "lab": "JWT authentication bypass via unverified signature"
+}

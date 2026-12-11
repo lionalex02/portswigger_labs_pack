@@ -1,0 +1,13 @@
+{
+  "id": "site-14",
+  "title": "Web cache deception",
+  "topic": "web-cache-deception",
+  "purpose": "Ревью правил кеширования закрытых ответов.",
+  "steps": [
+    "Сопоставь маршруты сессии с правилами кеша на прокси и сохранёнными Cache-Control и Vary.",
+    "Проверь обработку путей в конфигурациях приложения и прокси и отметь закрытые маршруты, для которых кеш отключён."
+  ],
+  "done_when": "персонализированные ответы исключены из общего кеша.",
+  "reference": "https://portswigger.net/web-security/web-cache-deception",
+  "reference_labs": 5
+}

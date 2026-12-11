@@ -1,0 +1,14 @@
+{
+  "id": "7.5",
+  "title": "CSRF-токен привязан к отдельному cookie",
+  "topic": "csrf",
+  "purpose": "Проверка привязки CSRF-токена к сессии.",
+  "steps": [
+    "Прочитай реализацию проверки токена и выясни, какую информацию сервер хранит о сессии.",
+    "Если используется double-submit cookie, проверь подпись и привязку токена к сессии в библиотеке.",
+    "Проверь источник серверной привязки между токеном и сессией."
+  ],
+  "done_when": "токен связан с сессией и изменение клиентской cookie само по себе не меняет решение проверки.",
+  "reference": "https://portswigger.net/web-security/csrf/bypassing-token-validation/lab-token-tied-to-non-session-cookie",
+  "lab": "CSRF where token is tied to non-session cookie"
+}

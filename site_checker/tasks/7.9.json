@@ -1,0 +1,14 @@
+{
+  "id": "7.9",
+  "title": "Лабораторная работа с платным доступом / SameSite Strict и соседний поддомен",
+  "topic": "csrf",
+  "purpose": "Проверка границы сессии и дополнительной защиты изменяющих маршрутов.",
+  "steps": [
+    "Сверь Domain, Path, Secure и SameSite сессионной cookie по сохранённому штатному ответу.",
+    "По конфигурации маршрутов проверь, что чтение отделено от операций изменения, а изменяющие операции защищены CSRF middleware.",
+    "Отдельно проверь владельцев соседних поддоменов и область действия сессионной cookie."
+  ],
+  "done_when": "cookie имеет нужную область действия, а операции изменения используют независимую проверку CSRF.",
+  "reference": "https://portswigger.net/web-security/csrf/bypassing-samesite-restrictions/lab-samesite-strict-bypass-via-sibling-domain",
+  "lab": "SameSite Strict bypass via sibling domain"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "1.5",
+  "title": "Раскрытие информации в истории системы контроля версий Git",
+  "topic": "information-disclosure",
+  "purpose": "Проверка исключения метаданных VCS из артефакта релиза.",
+  "steps": [
+    "Открой локальный список файлов production-артефакта и сопоставь его с корнем сайта.",
+    "Сверь правила исключения каталогов и файлов VCS в сборке и развёртывании."
+  ],
+  "done_when": "метаданные VCS отсутствуют в публичной части артефакта.",
+  "reference": "https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-in-version-control-history",
+  "lab": "Information disclosure in version control history"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "6.5",
+  "title": "DOM XSS через innerHTML и location.search",
+  "topic": "xss",
+  "purpose": "Ревью участка JavaScript, который переносит данные в DOM.",
+  "steps": [
+    "Найди входное значение по коду страницы и проследи его до операции обновления DOM.",
+    "Проверь, что текст помещается в текстовый узел, URL проверяется по списку схем, а селекторы формируются из фиксированных вариантов.",
+    "Проверь, что значения параметров страницы проходят через текстовые DOM-операции."
+  ],
+  "done_when": "способ записи соответствует типу значения и пользовательские данные не становятся HTML, кодом или селектором.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-innerhtml-sink",
+  "lab": "DOM XSS in innerHTML sink using source location.search"
+}

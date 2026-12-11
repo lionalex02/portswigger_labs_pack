@@ -1,0 +1,14 @@
+{
+  "id": "10.4",
+  "title": "Извлечение неизвестных полей через инъекцию операторов",
+  "topic": "nosql-injection",
+  "purpose": "Ревью проекции и доступных для выдачи полей NoSQL.",
+  "steps": [
+    "Сверь серверный список возвращаемых полей со схемой API и ролями.",
+    "Проверь, что репозиторий и сериализатор ограничивают выдачу и журналируют технические ошибки внутри сервиса.",
+    "Проверь, что дополнительные свойства схемы не попадают в проекцию и сериализатор."
+  ],
+  "done_when": "ответ строится из явно разрешённых полей для текущей роли.",
+  "reference": "https://portswigger.net/web-security/nosql-injection/lab-nosql-injection-extract-unknown-fields",
+  "lab": "Exploiting NoSQL operator injection to extract unknown fields"
+}

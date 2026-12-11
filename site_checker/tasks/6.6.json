@@ -1,0 +1,14 @@
+{
+  "id": "6.6",
+  "title": "DOM XSS в атрибуте href через jQuery",
+  "topic": "xss",
+  "purpose": "Ревью участка JavaScript, который переносит данные в DOM.",
+  "steps": [
+    "Найди входное значение по коду страницы и проследи его до операции обновления DOM.",
+    "Проверь, что текст помещается в текстовый узел, URL проверяется по списку схем, а селекторы формируются из фиксированных вариантов.",
+    "Проверь валидатор URL перед присваиванием ссылки в DOM."
+  ],
+  "done_when": "способ записи соответствует типу значения и пользовательские данные не становятся HTML, кодом или селектором.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-jquery-href-attribute-sink",
+  "lab": "DOM XSS in jQuery anchor href attribute sink using location.search source"
+}

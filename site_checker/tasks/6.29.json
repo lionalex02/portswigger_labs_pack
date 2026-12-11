@@ -1,0 +1,14 @@
+{
+  "id": "6.29",
+  "title": "Отражённый XSS со строгой CSP и незавершённой разметкой",
+  "topic": "xss",
+  "purpose": "Ревью CSP и шаблона страницы.",
+  "steps": [
+    "Сверь действующий заголовок CSP в сохранённом штатном ответе и перечень подключаемых скриптов.",
+    "Проверь формирование nonce или хешей на сервере и контекстное экранирование в шаблоне.",
+    "Проверь, где шаблон закрывает атрибуты и как обеспечивается экранирование вставляемого текста."
+  ],
+  "done_when": "политика ограничивает исполнение скриптов, а пользовательский контент отображается как данные.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/content-security-policy/lab-very-strict-csp-with-dangling-markup-attack",
+  "lab": "Reflected XSS protected by very strict CSP, with dangling markup attack"
+}

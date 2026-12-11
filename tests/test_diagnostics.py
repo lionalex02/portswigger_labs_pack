@@ -14,12 +14,13 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from site_audit import main
-from audit_web import read_env
+from audit_web import BODY_LIMIT, read_env
 
 
 PASSWORD = "fixture-password-9182"
 SESSION_VALUE = "private-session-value-9813"
 QUERY_VALUE = "private-query-value-1734"
+LARGE_BODY = "x" * (BODY_LIMIT + 512) + "Финал ответа"
 OPENSSL = shutil.which("openssl")
 if OPENSSL is None and os.name == "nt":
     git_openssl = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Git/mingw64/bin/openssl.exe"
@@ -58,6 +59,8 @@ class Fixture(BaseHTTPRequestHandler):
                 '<form method="post" action="/never-post"></form>',
                 [("Set-Cookie", f"PHPSESSID={SESSION_VALUE}; SameSite=Lax")],
             )
+        elif route == "/large":
+            self.reply(200, LARGE_BODY, [("Set-Cookie", f"PHPSESSID={SESSION_VALUE}")], secure_headers=True)
         elif route == "/news":
             self.reply(200, f'<a href="/news/second">Second</a> Fatal error: {PASSWORD} on line 21')
         elif route == "/outside":
@@ -128,13 +131,19 @@ class DiagnosticsTests(unittest.TestCase):
         return code, stdout.getvalue(), stderr.getvalue()
 
     def report(self, folder):
-        self.assertEqual({p.name for p in folder.iterdir()}, {"report.json", "report.md", "burp.md", "findings.env"})
-        for file in folder.iterdir():
+        summaries = [file for file in folder.iterdir() if file.is_file()]
+        self.assertEqual({p.name for p in summaries}, {"report.json", "report.md", "burp.md", "findings.env"})
+        for file in summaries:
             contents = file.read_text(encoding="utf-8")
             for secret in (PASSWORD, SESSION_VALUE, QUERY_VALUE):
                 self.assertNotIn(secret, contents, file.name)
         self.assertEqual(self.env.read_bytes(), self.env_before)
-        return json.loads((folder / "report.json").read_text(encoding="utf-8"))
+        report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+        captures = [page["response_body"] for page in report["pages"] if "response_body" in page]
+        self.assertEqual({folder / item["file"] for item in captures}, set((folder / "responses").glob("*.body")))
+        for item in captures:
+            self.assertEqual((folder / item["file"]).stat().st_size, item["bytes"])
+        return report
 
     def test_crawl_scope_and_repeat_by_env(self):
         with serve() as (target, url), serve() as (other, other_url):
@@ -235,6 +244,18 @@ class DiagnosticsTests(unittest.TestCase):
                                          "--profile", profile, "--env-file", bearer_env, "--out", folder)
             self.assertEqual(status, 0, error)
             self.report(folder)
+
+    def test_response_body_saved_beyond_analysis_limit(self):
+        with serve() as (_, url):
+            profile = self.profile(url)
+            folder = self.root / "large"
+            status, _, error = self.call("check", "--id", "http.status", "--url", url + "/large", "--profile", profile, "--out", folder)
+            self.assertEqual(status, 0, error)
+            page = self.report(folder)["pages"][0]
+            self.assertTrue(page["partial"])
+            self.assertTrue(page["response_body"]["complete"])
+            self.assertEqual((folder / page["response_body"]["file"]).read_bytes(), LARGE_BODY.encode())
+            self.assertIn({"name": "Set-Cookie", "value": "[redacted]"}, page["response_headers"])
 
     def test_request_budget_and_existing_report(self):
         with serve() as (target, url):

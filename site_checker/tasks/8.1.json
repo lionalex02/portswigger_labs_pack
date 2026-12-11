@@ -1,0 +1,13 @@
+{
+  "id": "8.1",
+  "title": "CORS с отражением произвольного Origin",
+  "topic": "cors",
+  "purpose": "Проверка списка разрешённых источников для CORS.",
+  "steps": [
+    "Сверь настройки CORS в приложении и на прокси. Выпиши точные origin для закрытых API.",
+    "В сохранившемся штатном ответе найди Access-Control-Allow-Origin и Access-Control-Allow-Credentials и сверь с утверждённым списком."
+  ],
+  "done_when": "для закрытых API разрешаются только утверждённые origin, а доступ с учётными данными задан явно.",
+  "reference": "https://portswigger.net/web-security/cors/lab-basic-origin-reflection-attack",
+  "lab": "CORS vulnerability with basic origin reflection"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "2.3",
+  "title": "SQL-инъекция с обходом фильтрации через XML-кодирование",
+  "topic": "sql-injection",
+  "purpose": "Ревью потока данных от XML к запросу базы.",
+  "steps": [
+    "Найди XML-парсер, схему входных данных и репозиторий, который получает распарсенные значения.",
+    "Проверь привязку параметров SQL для всех значений после разбора и валидации XML."
+  ],
+  "done_when": "значения из XML типизированы, а SQL выполняется с привязкой параметров.",
+  "reference": "https://portswigger.net/web-security/sql-injection/lab-sql-injection-with-filter-bypass-via-xml-encoding",
+  "lab": "SQL injection with filter bypass via XML encoding"
+}

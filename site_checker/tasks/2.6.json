@@ -1,0 +1,14 @@
+{
+  "id": "2.6",
+  "title": "SQL-инъекция UNION, получение нескольких значений в одном столбце",
+  "topic": "sql-injection",
+  "purpose": "Ревью формирования списка столбцов, сортировки и полномочий приложения в БД.",
+  "steps": [
+    "Найди запрос и перечень динамических имён полей. Сверь их с серверным списком допустимых имён.",
+    "Проверь, какие таблицы доступны роли приложения, и сравни их с контрактом обработчика.",
+    "Проверь код, объединяющий несколько полей в одно значение ответа."
+  ],
+  "done_when": "структура SQL задаётся сервером, а роль БД имеет доступ только к необходимым данным.",
+  "reference": "https://portswigger.net/web-security/sql-injection/union-attacks/lab-retrieve-multiple-values-in-single-column",
+  "lab": "SQL injection UNION attack, retrieving multiple values in a single column"
+}

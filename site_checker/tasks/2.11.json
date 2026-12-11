@@ -1,0 +1,14 @@
+{
+  "id": "2.11",
+  "title": "Листинг содержимого базы данных (Oracle)",
+  "topic": "sql-injection",
+  "purpose": "Ревью информации о СУБД в публичном ответе.",
+  "steps": [
+    "Просмотри сериализацию ошибок и привилегии роли приложения по локальному описанию БД.",
+    "Сверь публичную схему ответа с серверным журналом по существующему примеру ошибки.",
+    "Если используется Oracle, сверяй доступ к представлениям словаря по декларации прав."
+  ],
+  "done_when": "версия, структура базы и диагностические детали отсутствуют в публичном ответе.",
+  "reference": "https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-oracle",
+  "lab": "SQL injection attack, listing the database contents on Oracle"
+}

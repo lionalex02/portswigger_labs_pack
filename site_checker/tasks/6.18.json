@@ -1,0 +1,14 @@
+{
+  "id": "6.18",
+  "title": "Отражённый XSS в строке JavaScript с экранированием",
+  "topic": "xss",
+  "purpose": "Ревью передачи данных из шаблона в JavaScript.",
+  "steps": [
+    "Найди вставку пользовательского значения в шаблон и проследи её до браузера.",
+    "Проверь передачу данных через безопасный сериализатор или отдельный JSON-ответ. Сверь отсутствие динамических строк в обработчиках событий.",
+    "Проверь способ сериализации передаваемого значения из шаблона."
+  ],
+  "done_when": "пользовательские значения обрабатываются как данные без включения в исполняемый исходник.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascript-string-single-quote-backslash-escaped",
+  "lab": "Reflected XSS into a JavaScript string with single quote and backslash escaped"
+}

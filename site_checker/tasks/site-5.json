@@ -1,0 +1,13 @@
+{
+  "id": "site-5",
+  "title": "Business logic vulnerabilities",
+  "topic": "business-logic-vulnerabilities",
+  "purpose": "Ревью бизнес-правил ФотоТП.",
+  "steps": [
+    "Выбери рабочий процесс, например смену решения по фотографии, и опиши допустимые переходы для ролей.",
+    "Сверь переходы в сервисе и в транзакции. Зафиксируй регрессионные тесты на сохранение бизнес-инвариантов."
+  ],
+  "done_when": "все переходы допускаются согласно серверным правилам процесса.",
+  "reference": "https://portswigger.net/web-security/logic-flaws",
+  "reference_labs": 12
+}

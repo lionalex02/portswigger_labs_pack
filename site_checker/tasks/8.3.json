@@ -1,0 +1,13 @@
+{
+  "id": "8.3",
+  "title": "CORS с доверием к незащищённым протоколам",
+  "topic": "cors",
+  "purpose": "Проверка схемы и поддоменов в списке CORS.",
+  "steps": [
+    "Сверь каждый разрешённый origin с реестром доверенных хостов, включая схему и порт.",
+    "Проверь, что правило закрытых API указывает конкретные HTTPS origin и у каждого поддомена есть владелец."
+  ],
+  "done_when": "доступ с учётными данными разрешён только утверждённым HTTPS origin.",
+  "reference": "https://portswigger.net/web-security/cors/lab-breaking-https-attack",
+  "lab": "CORS vulnerability with trusted insecure protocols"
+}

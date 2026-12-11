@@ -1,0 +1,13 @@
+{
+  "id": "site-23",
+  "title": "GraphQL API vulnerabilities",
+  "topic": "graphql-api-vulnerabilities",
+  "purpose": "Ревью схемы GraphQL и полномочий резолверов.",
+  "steps": [
+    "Перечисли чувствительные поля и мутации. Сопоставь их с правилами ролей у резолверов.",
+    "Сверь ограничения глубины и сложности с эксплуатационным профилем своего сервиса."
+  ],
+  "done_when": "резолверы проверяют права, а стоимость запроса ограничена настройками сервиса.",
+  "reference": "https://portswigger.net/web-security/graphql",
+  "reference_labs": 5
+}

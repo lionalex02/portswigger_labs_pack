@@ -1,0 +1,13 @@
+{
+  "id": "1.2",
+  "title": "Раскрытие информации на странице отладки",
+  "topic": "information-disclosure",
+  "purpose": "Проверка наличия отладочных страниц в production-сборке.",
+  "steps": [
+    "Сверь таблицу маршрутов production и перечень файлов релиза с реестром инструментов разработки.",
+    "Проверь настройки подключения отладочных модулей и сохранённый ответ штатной публичной страницы."
+  ],
+  "done_when": "отладочные инструменты исключены из production, а публичные ответы не содержат диагностических данных.",
+  "reference": "https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-on-debug-page",
+  "lab": "Information disclosure on debug page"
+}

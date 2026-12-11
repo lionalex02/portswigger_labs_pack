@@ -1,0 +1,14 @@
+{
+  "id": "6.22",
+  "title": "Хранимый XSS в onclick с экранированием одинарных кавычек",
+  "topic": "xss",
+  "purpose": "Ревью передачи данных из шаблона в JavaScript.",
+  "steps": [
+    "Найди вставку пользовательского значения в шаблон и проследи её до браузера.",
+    "Проверь передачу данных через безопасный сериализатор или отдельный JSON-ответ. Сверь отсутствие динамических строк в обработчиках событий.",
+    "Проверь, что обработка событий назначается кодом компонента с фиксированным поведением."
+  ],
+  "done_when": "пользовательские значения обрабатываются как данные без включения в исполняемый исходник.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/contexts/lab-onclick-event-angle-brackets-double-quotes-html-encoded-single-quotes-backslash-escaped",
+  "lab": "Stored XSS into onclick event with angle brackets and double quotes HTML-encoded and single quotes and backslash escaped"
+}

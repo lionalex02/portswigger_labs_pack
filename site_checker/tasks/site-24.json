@@ -1,0 +1,13 @@
+{
+  "id": "site-24",
+  "title": "Server-side template injection",
+  "topic": "server-side-template-injection",
+  "purpose": "Ревью источников шаблонов на сервере.",
+  "steps": [
+    "Найди обработчики, которые выбирают или компилируют шаблон, и проверь источник шаблонного текста.",
+    "Сверь контекст шаблона с перечнем необходимых полей и доступных функций."
+  ],
+  "done_when": "компилируются только доверенные шаблоны, а пользовательские значения передаются как данные.",
+  "reference": "https://portswigger.net/web-security/server-side-template-injection",
+  "reference_labs": 7
+}

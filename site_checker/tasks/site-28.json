@@ -1,0 +1,13 @@
+{
+  "id": "site-28",
+  "title": "OAuth authentication",
+  "topic": "oauth-authentication",
+  "purpose": "Ревью конфигурации OAuth и привязки ответа авторизации.",
+  "steps": [
+    "Сверь зарегистрированные redirect URI и параметры клиента с конфигурацией приложения.",
+    "Проверь по коду и штатным тестам state, PKCE и привязку внешней учётной записи к текущему пользователю."
+  ],
+  "done_when": "приложение принимает ответ только для начатой сессии авторизации и зарегистрированного URI.",
+  "reference": "https://portswigger.net/web-security/oauth",
+  "reference_labs": 6
+}

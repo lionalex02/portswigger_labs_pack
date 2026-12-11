@@ -1,0 +1,14 @@
+{
+  "id": "7.10",
+  "title": "Проверка Referer в зависимости от наличия заголовка",
+  "topic": "csrf",
+  "purpose": "Проверка политики допустимых источников для изменения данных.",
+  "steps": [
+    "Прочитай настройки защиты изменяющего маршрута. Найди сравнение полного origin и поведение при отсутствии заголовков.",
+    "Сверь обработку заголовков с политикой CSRF middleware и имеющимися тестами конфигурации.",
+    "Посмотри ветку отсутствующего Origin или Referer в штатном middleware."
+  ],
+  "done_when": "проверка origin использует схему, хост и порт и обрабатывает отсутствие заголовков согласно утверждённой политике.",
+  "reference": "https://portswigger.net/web-security/csrf/bypassing-referer-based-defenses/lab-referer-validation-depends-on-header-being-present",
+  "lab": "CSRF where Referer validation depends on header being present"
+}

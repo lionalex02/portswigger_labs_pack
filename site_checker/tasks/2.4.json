@@ -1,0 +1,14 @@
+{
+  "id": "2.4",
+  "title": "SQL-инъекция UNION, определение количества возвращаемых столбцов",
+  "topic": "sql-injection",
+  "purpose": "Ревью формирования списка столбцов, сортировки и полномочий приложения в БД.",
+  "steps": [
+    "Найди запрос и перечень динамических имён полей. Сверь их с серверным списком допустимых имён.",
+    "Проверь, какие таблицы доступны роли приложения, и сравни их с контрактом обработчика.",
+    "Зафиксируй, где задаётся число и порядок полей в проекции."
+  ],
+  "done_when": "структура SQL задаётся сервером, а роль БД имеет доступ только к необходимым данным.",
+  "reference": "https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns",
+  "lab": "SQL injection UNION attack, determining the number of columns returned by the query"
+}

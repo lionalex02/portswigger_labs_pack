@@ -3,6 +3,7 @@
 import http.client
 import http.cookiejar
 import json
+import logging
 import math
 import re
 import ssl
@@ -25,6 +26,9 @@ ACTION_PATH = re.compile(
     r"disable|reset|unsubscribe|activate|confirm|checkout|purchase)(?:$|[/._-])"
 )
 ENV_KEY = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+
+
+TRACE = logging.getLogger("portswigger.run.http")
 
 
 class AuditError(Exception):
@@ -206,6 +210,61 @@ def parse_page(body: str) -> Page:
     return page
 
 
+@dataclass(frozen=True)
+class SavedResponse:
+    path: str
+    size: int
+    complete: bool | None
+    representation: str
+
+
+class ResponseArchive:
+    def __init__(self, staged: Path) -> None:
+        self.folder = staged / "responses"
+        self.count = 0
+
+    def next_path(self) -> Path:
+        self.folder.mkdir(exist_ok=True)
+        self.count += 1
+        return self.folder / f"{self.count:04d}.body"
+
+    def save_har(self, body: bytes, representation: str) -> SavedResponse:
+        path = self.next_path()
+        path.write_bytes(body)
+        return SavedResponse(f"responses/{path.name}", len(body), None, representation)
+
+    def read_live(self, response, method: str) -> tuple[bytes, SavedResponse, str]:
+        prefix = bytearray()
+        size = 0
+        issue = ""
+        try:
+            path = self.next_path()
+            with path.open("xb") as file:
+                while True:
+                    try:
+                        block = response.read(64 * 1024)
+                    except (OSError, http.client.HTTPException) as error:
+                        issue = f"Ответ оборвался при чтении тела ({type(error).__name__})."
+                        block = error.partial if isinstance(error, http.client.IncompleteRead) else b""
+                    if block:
+                        file.write(block)
+                        size += len(block)
+                        prefix.extend(block[: BODY_LIMIT + 1 - len(prefix)])
+                    if issue or not block:
+                        break
+        except OSError as error:
+            raise AuditError("Не удалось записать тело HTTP-ответа в каталог responses.") from error
+
+        expected = response.headers.get("Content-Length", "")
+        expects_body = method != "HEAD" and response.code not in {204, 304} and response.code >= 200
+        declared_length = isinstance(expected, str) and re.fullmatch(r"[0-9]{1,20}", expected)
+        if not issue and expects_body and declared_length and not response.headers.get("Transfer-Encoding"):
+            if size != int(expected):
+                issue = "Размер полученного тела не совпал с Content-Length."
+        saved = SavedResponse(f"responses/{path.name}", size, not issue, "http-body")
+        return bytes(prefix), saved, issue
+
+
 @dataclass
 class Observation:
     url: str
@@ -218,6 +277,7 @@ class Observation:
     issue_status: str = "ERROR"
     partial: bool = False
     headers_available: bool = True
+    saved: SavedResponse | None = None
 
 
 class Session:
@@ -225,6 +285,7 @@ class Session:
         self.site = site
         self.remaining = site.max_requests
         self.last_request = -math.inf
+        self.archive: ResponseArchive | None = None
         self.auth_headers: dict[str, str] = {}
         self.jar = http.cookiejar.CookieJar()
         try:
@@ -253,13 +314,18 @@ class Session:
             except HTTPError as error:
                 response = error
             with response:
-                raw = response.read(BODY_LIMIT + 1)
+                if self.archive is None:
+                    raw = response.read(BODY_LIMIT + 1)
+                    saved, issue = None, ""
+                else:
+                    raw, saved, issue = self.archive.read_live(response, method)
                 charset = response.headers.get_content_charset() or "utf-8"
                 try:
                     body = raw[:BODY_LIMIT].decode(charset, errors="replace")
                 except LookupError:
                     body = raw[:BODY_LIMIT].decode("utf-8", errors="replace")
-                return Observation(url, method, response.code, response.headers, body, partial=len(raw) > BODY_LIMIT)
+                return Observation(url, method, response.code, response.headers, body,
+                                   issue=issue, partial=bool(issue) or len(raw) > BODY_LIMIT, saved=saved)
         except (URLError, OSError, ValueError, http.client.HTTPException) as error:
             reason = error.reason if isinstance(error, URLError) else error
             if isinstance(reason, ssl.SSLCertVerificationError):
@@ -268,6 +334,8 @@ class Session:
                 issue = "Истекло время ожидания ответа."
             else:
                 issue = "Не удалось получить HTTP-ответ."
+            TRACE.info("%s · %s (%s)", method, issue, type(reason).__name__, exc_info=True,
+                       extra={"phase": "HTTP"})
             return Observation(url, method, issue=issue)
 
     def visit(self, url: str, *, login: bool = False) -> list[Observation]:
@@ -277,7 +345,7 @@ class Session:
             seen.add(url)
             observation = self.request(url)
             responses.append(observation)
-            if observation.http_status not in REDIRECT_CODES:
+            if observation.issue or observation.http_status not in REDIRECT_CODES:
                 return responses
             location = observation.headers.get("Location")
             if not location:

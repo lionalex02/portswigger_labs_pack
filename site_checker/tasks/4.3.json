@@ -1,0 +1,14 @@
+{
+  "id": "4.3",
+  "title": "Обход пути с нерекурсивным удалением последовательностей",
+  "topic": "path-traversal",
+  "purpose": "Ревью обработки пути на границах приложения.",
+  "steps": [
+    "Выпиши слои, которые декодируют данные перед вызовом хранилища.",
+    "Проверь, что контроль разрешённого каталога выполняется над итоговым каноническим путём.",
+    "Проверь, использует ли контроль пути канонизацию перед файловой операцией."
+  ],
+  "done_when": "результат всех преобразований проверяется до чтения файла.",
+  "reference": "https://portswigger.net/web-security/file-path-traversal/lab-sequences-stripped-non-recursively",
+  "lab": "File path traversal, traversal sequences stripped non-recursively"
+}

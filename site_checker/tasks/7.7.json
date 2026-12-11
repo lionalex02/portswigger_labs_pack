@@ -1,0 +1,14 @@
+{
+  "id": "7.7",
+  "title": "Обход SameSite Lax через подмену метода",
+  "topic": "csrf",
+  "purpose": "Проверка границы сессии и дополнительной защиты изменяющих маршрутов.",
+  "steps": [
+    "Сверь Domain, Path, Secure и SameSite сессионной cookie по сохранённому штатному ответу.",
+    "По конфигурации маршрутов проверь, что чтение отделено от операций изменения, а изменяющие операции защищены CSRF middleware.",
+    "Проверь, где порядок выбора метода и проверки CSRF задан в маршрутизаторе."
+  ],
+  "done_when": "cookie имеет нужную область действия, а операции изменения используют независимую проверку CSRF.",
+  "reference": "https://portswigger.net/web-security/csrf/bypassing-samesite-restrictions/lab-samesite-lax-bypass-via-method-override",
+  "lab": "SameSite Lax bypass via method override"
+}

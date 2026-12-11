@@ -1,0 +1,13 @@
+{
+  "id": "1.3",
+  "title": "Раскрытие исходного кода через файлы резервных копий",
+  "topic": "information-disclosure",
+  "purpose": "Проверка состава релиза и публичного каталога на служебные копии.",
+  "steps": [
+    "Сопоставь локальный список артефактов релиза и шаблоны копирования с корнем сайта.",
+    "Проверь правила хранения резервных копий и файл robots.txt из сборки."
+  ],
+  "done_when": "резервные и исходные файлы хранятся вне публичной директории.",
+  "reference": "https://portswigger.net/web-security/information-disclosure/exploiting/lab-infoleak-via-backup-files",
+  "lab": "Source code disclosure via backup files"
+}

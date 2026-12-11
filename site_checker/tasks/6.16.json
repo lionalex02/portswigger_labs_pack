@@ -1,0 +1,14 @@
+{
+  "id": "6.16",
+  "title": "Хранимый XSS в href с кодированием двойных кавычек",
+  "topic": "xss",
+  "purpose": "Ревью вставки пользовательских значений в атрибуты и ссылки.",
+  "steps": [
+    "Найди место формирования атрибута и проверь используемый сериализатор или HTML-экранирование.",
+    "Для URL сверь серверное происхождение адреса или явную проверку схемы и хоста.",
+    "Проверь, что сохранённая ссылка проходит валидацию при чтении или перед публикацией."
+  ],
+  "done_when": "атрибут формируется штатным экранированием, а ссылки проходят политику допустимых адресов.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/contexts/lab-href-attribute-double-quotes-html-encoded",
+  "lab": "Stored XSS into anchor href attribute with double quotes HTML-encoded"
+}

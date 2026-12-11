@@ -1,0 +1,13 @@
+{
+  "id": "site-19",
+  "title": "DOM-based vulnerabilities",
+  "topic": "dom-based-vulnerabilities",
+  "purpose": "Ревью потоков клиентских данных.",
+  "steps": [
+    "Составь перечень источников данных браузера и областей, в которые они передаются.",
+    "Проверь выбор безопасных DOM-методов, проверку origin сообщений и ограничения URL в соответствующих местах."
+  ],
+  "done_when": "бизнес-данные отделены от исполняемого кода, а сообщения и URL проверяются перед обработкой.",
+  "reference": "https://portswigger.net/web-security/dom-based",
+  "reference_labs": 7
+}

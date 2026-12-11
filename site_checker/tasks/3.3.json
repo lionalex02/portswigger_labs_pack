@@ -1,0 +1,13 @@
+{
+  "id": "3.3",
+  "title": "Слепое внедрение команд ОС с перенаправлением вывода в файл",
+  "topic": "os-command-injection",
+  "purpose": "Проверка прав записи процесса и каталогов вывода.",
+  "steps": [
+    "Сверь uid процесса с правами корня сайта и директорий временных файлов.",
+    "Проверь путь для отчётов и вывода фоновых задач по конфигурации и списку монтирований."
+  ],
+  "done_when": "процесс не может писать в корень сайта, а вывод хранится в выделенной директории.",
+  "reference": "https://portswigger.net/web-security/os-command-injection/lab-blind-output-redirection",
+  "lab": "Blind OS command injection with output redirection"
+}

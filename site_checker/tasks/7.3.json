@@ -1,0 +1,14 @@
+{
+  "id": "7.3",
+  "title": "Проверка CSRF-токена только при его наличии",
+  "topic": "csrf",
+  "purpose": "Проверка серверной политики CSRF для операций изменения.",
+  "steps": [
+    "Найди маршруты этой операции, которые используют сессионную cookie и меняют состояние. Сверь их методы и CSRF middleware.",
+    "По коду или тестам middleware установи, что проверка токена обязательна и использует текущую сессию.",
+    "Проверь валидацию обязательного поля токена в middleware."
+  ],
+  "done_when": "защита срабатывает на всех заявленных изменяющих маршрутах, а токен связан с текущей сессией.",
+  "reference": "https://portswigger.net/web-security/csrf/bypassing-token-validation/lab-token-validation-depends-on-token-being-present",
+  "lab": "CSRF where token validation depends on token being present"
+}

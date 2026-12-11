@@ -1,0 +1,14 @@
+{
+  "id": "6.20",
+  "title": "Отражённый XSS в URL JavaScript с блокировкой символов",
+  "topic": "xss",
+  "purpose": "Ревью передачи данных из шаблона в JavaScript.",
+  "steps": [
+    "Найди вставку пользовательского значения в шаблон и проследи её до браузера.",
+    "Проверь передачу данных через безопасный сериализатор или отдельный JSON-ответ. Сверь отсутствие динамических строк в обработчиках событий.",
+    "Найди, где приложение разрешает схемы для URL и сохраняет ссылку."
+  ],
+  "done_when": "пользовательские значения обрабатываются как данные без включения в исполняемый исходник.",
+  "reference": "https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascript-url-some-characters-blocked",
+  "lab": "Reflected XSS in a JavaScript URL with some characters blocked"
+}

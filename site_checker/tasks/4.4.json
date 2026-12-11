@@ -1,0 +1,14 @@
+{
+  "id": "4.4",
+  "title": "Обход пути с использованием избыточного двойного URL-декодирования",
+  "topic": "path-traversal",
+  "purpose": "Ревью обработки пути на границах приложения.",
+  "steps": [
+    "Выпиши слои, которые декодируют данные перед вызовом хранилища.",
+    "Проверь, что контроль разрешённого каталога выполняется над итоговым каноническим путём.",
+    "Отметь, какой слой канонизирует путь после всех предусмотренных декодирований."
+  ],
+  "done_when": "результат всех преобразований проверяется до чтения файла.",
+  "reference": "https://portswigger.net/web-security/file-path-traversal/lab-superfluous-url-decode",
+  "lab": "File path traversal, traversal sequences stripped with superfluous URL-decode"
+}

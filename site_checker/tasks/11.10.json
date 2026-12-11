@@ -1,0 +1,14 @@
+{
+  "id": "11.10",
+  "title": "Раскрытие пароля через параметр идентификатора",
+  "topic": "access-control",
+  "purpose": "Проверка доступа к объекту и состава ответа.",
+  "steps": [
+    "Проследи путь от контроллера к запросу за объектом и найди ограничение по владельцу, организации или роли.",
+    "Проверь сериализатор успешного ответа, ошибок и редиректов по локальным тестам.",
+    "Проверь, что пароль и его хеш исключены из сериализации профиля."
+  ],
+  "done_when": "чужой объект не выдаётся, а ответы не содержат полей, закрытых для текущей роли.",
+  "reference": "https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter-with-password-disclosure",
+  "lab": "User ID controlled by request parameter with password disclosure"
+}
