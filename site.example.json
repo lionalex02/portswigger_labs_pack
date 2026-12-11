@@ -1,0 +1,13 @@
+{
+  "origin": "https://my-site.example",
+  "start_urls": ["/"],
+  "allow_paths": ["/"],
+  "exclude_paths": ["/admin/actions"],
+  "navigation_query_keys": ["page"],
+  "session_cookie_names": [],
+  "max_requests": 200,
+  "max_depth": 5,
+  "delay_seconds": 1,
+  "timeout_seconds": 8,
+  "auth": {"mode": "none"}
+}

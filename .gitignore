@@ -5,6 +5,9 @@ __pycache__/
 logs/
 *.log
 .env
+*.credentials.env
+findings.env
+*.har
 *.zip
 .DS_Store
 Thumbs.db

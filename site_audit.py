@@ -45,7 +45,8 @@ def split_csv_args(values: list[str] | None) -> list[str]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Modular defensive site-audit framework organized by PortSwigger topics."
+        description="Modular defensive site-audit framework organized by PortSwigger topics.",
+        epilog="Commands: baseline, crawl, check, guide. Use a command with --help for its options.",
     )
     parser.add_argument(
         "--config",
@@ -133,6 +134,16 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "baseline":
+        from site_baseline import main as baseline_main
+
+        return baseline_main(argv[1:], prog="site_audit.py baseline")
+    if argv and argv[0] in {"crawl", "check", "guide"}:
+        from site_diagnostics import main as diagnostics_main
+
+        return diagnostics_main(argv, prog="site_audit.py")
+
     parser = build_parser()
     args = parser.parse_args(argv)
 
