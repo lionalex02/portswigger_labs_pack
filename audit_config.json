@@ -1,0 +1,891 @@
+{
+  "target": {
+    "base_url": "https://example.local",
+    "timeout_sec": 10.0,
+    "verify_tls": true,
+    "proxy_url": "",
+    "rate_limit_delay_sec": 0.0,
+    "custom_headers": {
+      "User-Agent": "SiteAuditSkeleton/1.0"
+    }
+  },
+  "identities": {
+    "primary": {
+      "username": "test_user_a",
+      "password": "",
+      "session_cookie": "",
+      "csrf_token": "",
+      "user_id": "",
+      "role": "user"
+    },
+    "secondary": {
+      "username": "test_user_b",
+      "password": "",
+      "session_cookie": "",
+      "csrf_token": "",
+      "user_id": "",
+      "role": "user"
+    },
+    "admin": {
+      "username": "test_admin",
+      "password": "",
+      "session_cookie": "",
+      "csrf_token": "",
+      "user_id": "",
+      "role": "admin"
+    },
+    "session_cookie_name": "session",
+    "tracking_cookie_name": "TrackingId",
+    "csrf_cookie_name": "csrfKey",
+    "csrf_param_name": "csrf"
+  },
+  "routes": {
+    "home": "/",
+    "catalog_filter": "/filter",
+    "search": "/",
+    "product": "/product",
+    "stock_check": "/product/stock",
+    "login": "/login",
+    "my_account": "/my-account",
+    "account_details": "/accountDetails",
+    "change_email": "/my-account/change-email",
+    "avatar_upload": "/my-account/avatar",
+    "avatar_files_dir": "/files/avatars/",
+    "blog_post": "/post",
+    "post_comment": "/post/comment",
+    "comment_confirm": "/post/comment/confirmation",
+    "feedback": "/feedback",
+    "feedback_submit": "/feedback/submit",
+    "image_fetch": "/image",
+    "next_product": "/product/nextProduct",
+    "user_lookup": "/user/lookup",
+    "forgot_password": "/forgot-password",
+    "chat_download": "/download-transcript",
+    "chat_websocket": "/chat",
+    "admin_panel": "/admin",
+    "role_upgrade": "/admin-roles",
+    "robots_txt": "/robots.txt",
+    "git_dir": "/.git/",
+    "debug_endpoint": "/cgi-bin/phpinfo.php"
+  },
+  "params": {
+    "category": "category",
+    "search": "search",
+    "product_id": "productId",
+    "store_id": "storeId",
+    "stock_api": "stockApi",
+    "filename": "filename",
+    "return_path": "returnPath",
+    "post_id": "postId",
+    "comment": "comment",
+    "website": "website",
+    "email": "email",
+    "username": "username",
+    "password": "password",
+    "user_lookup_key": "user",
+    "user_id": "id",
+    "role_id": "roleid",
+    "redirect_path": "path",
+    "csp_token": "token",
+    "method_override": "_method"
+  },
+  "test_ids": {
+    "sample_category": "Accessories",
+    "sample_product_id": "1",
+    "sample_store_id": "1",
+    "sample_post_id": "1",
+    "sample_image_name": "1.jpg",
+    "sample_transcript_id": "2.txt",
+    "target_delete_username": "",
+    "target_user_guid": "",
+    "target_reset_token_prefix": "",
+    "expected_safe_cors_origins": []
+  },
+  "external": {
+    "callback_host": "",
+    "test_harness_origin": "",
+    "sibling_subdomain_url": "",
+    "trusted_stock_host": "",
+    "internal_admin_url_pattern": ""
+  },
+  "expectations": {
+    "required_security_headers": [
+      "Content-Security-Policy",
+      "X-Content-Type-Options"
+    ],
+    "require_session_httponly": true,
+    "require_session_samesite": true,
+    "forbid_stacktrace_markers": [
+      "Traceback (most recent call last)",
+      "Exception in thread",
+      "java.lang.",
+      "Fatal error:",
+      "SyntaxError:"
+    ]
+  },
+  "check_inputs": {
+    "2.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.6": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.7": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.8": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.9": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.10": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.11": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.12": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.13": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.14": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.15": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.16": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.17": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "2.18": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "4.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "4.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "4.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "4.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "4.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "4.6": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "3.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "3.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "3.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "3.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "3.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "1.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "1.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "1.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "1.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "1.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.6": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.7": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.8": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.9": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.10": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.11": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.12": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "11.13": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "5.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "5.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "5.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "5.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "5.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "5.6": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "5.7": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "9.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "9.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "9.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "9.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "9.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "9.6": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "9.7": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "10.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "10.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "10.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "10.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.6": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.7": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.8": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.9": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.10": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.11": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.12": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.13": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.14": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.15": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.16": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.17": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.18": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.19": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.20": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.21": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.22": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.23": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.24": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.25": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.26": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.27": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.28": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.29": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "6.30": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.4": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.5": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.6": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.7": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.8": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.9": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.10": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "7.11": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "8.1": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "8.2": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    },
+    "8.3": {
+      "route_override": "",
+      "param_override": "",
+      "test_value": "",
+      "expected_marker": "",
+      "notes": ""
+    }
+  }
+}
