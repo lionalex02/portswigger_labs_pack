@@ -1,6 +1,6 @@
-# PortSwigger Labs & Site Audit Pack
+# PortSwigger Labs, Solution Chats & Site Audit Pack
 
-Автономный комплект без личных чатов и переписок: база решений по 109 лабораторным работам PortSwigger Web Security Academy (Блоки 1-11), полный каталог всех 31 тем и 273 лаб платформы, а также модульный каркас `site_audit.py` для выборочной проверки собственного сайта.
+Автономный комплект для работы с лабораторными PortSwigger Web Security Academy и проверки собственного сайта (без посторонних диалогов из общей истории).
 
 Все пути ниже указаны относительно начала этой папки (`./`).
 
@@ -13,11 +13,40 @@
 | Путь от `./` | Назначение |
 | :--- | :--- |
 | `./README.md` | Полная инструкция по всему пакету: что где лежит относительно корня, структура конфига, команды CLI и порядок доработки проверок. |
-| `./ALL_LABS_SOLUTIONS.md` | Сводная база решений по Блокам 1-11 (`1.1`-`11.13`, 109 уникальных лаб / 110 пунктов оглавления с учетом дубля `2.3`/`2.19`): векторы, payload-ы, разбор логики уязвимостей и примечания по отчетам. |
+| `./ALL_LABS_SOLUTIONS.md` | Сводная база решений по Блокам 1-11 (`1.1`-`11.13`, 109 уникальных лаб / 110 пунктов оглавления с учетом дубля `2.3`/`2.19`): векторы, payload-ы, разбор логики уязвимостей и ссылки на переписки в `./exported_chats/`. |
 | `./PORTSWIGGER_ALL_273_LABS.md` | Полный каталог всех 31 тем и 273 лаб PortSwigger Web Security Academy (`61 Apprentice`, `173 Practitioner`, `39 Expert`). У 7 записей XSS и 1 DOM-записи пустые ссылки из-за исходного парсинга каталога. |
 | `./site_audit.py` | Главный CLI-скрипт аудита сайта: читает конфиг, фильтрует проверки по темам/блокам/ID, запускает обработчики и сохраняет отчеты в `./logs/`. |
 | `./audit_config.json` | Единый конфигурационный файл на старте: целевой домен, тестовые учетки и куки, 27 маршрутов, 19 параметров, тестовые ID, внешние хосты, базовые ожидания и 109 слотов `check_inputs`. |
 | `./.gitignore` | Исключает из Git временные файлы Python (`__pycache__/`, `*.pyc`), папку отчетов `./logs/`, `.env` и архивы `*.zip`. |
+
+### Чаты с решениями лаб (`./exported_chats/`)
+
+Включены только тематические переписки Antigravity и Codex по лабораторным работам (без посторонних диалогов по другим проектам):
+
+| Путь от `./` | Содержимое |
+| :--- | :--- |
+| `./exported_chats/README.md` | Индекс всех 21 файлов тематических выгрузок (даты в UTC, темы, номера лаб и примечания по полноте). |
+| `./exported_chats/ag_252c7dc1_main_walkthrough.md` | Основной сквозной разбор Блоков 1-11 (`1.1`-`11.13`) и текстов отчетов. |
+| `./exported_chats/ag_3d5f5385_info_disclosure_guide.md` | Методичка по 1-му блоку и ранним лабам (`1.1-1.5`, `4.1-4.6`, `3.1-3.5`, `5.1-5.6`, `2.1-2.12`). |
+| `./exported_chats/ag_9f09e0fe_info_disclosure_writeups.md` | Исходный запрос субагенту по `1.1-1.5`. |
+| `./exported_chats/ag_3bc7ce81_portswigger_topics_list.md` | Выгрузка списка всех 31 тем и 273 лаб PortSwigger. |
+| `./exported_chats/artifact_portswigger_all_topics_and_labs.md` | Исходный файл каталога всех тем и 273 лаб. |
+| `./exported_chats/ag_bbeca2be_sqli_cast_side_question.md` | Отладка Visible error-based SQLi (`2.14` / `CAST`). |
+| `./exported_chats/ag_680d7a3a_xss_html_context.md` | Запрос по базовой Reflected XSS (`6.1`). |
+| `./exported_chats/ag_b2e2ed0b_dom_xss_jquery.md` | Разбор DOM XSS в jQuery (`6.7`). |
+| `./exported_chats/ag_76a7cc57_xss_js_string_and_angular.md` | Разбор контекстов XSS, AngularJS sandbox и эксплуатации (`6.21`, `6.24`-`6.28`). |
+| `./exported_chats/ag_ef1df172_xss_cookie_theft.md` | Попытка разбора кражи cookie через Stored XSS (`6.26`). |
+| `./exported_chats/ag_c5746126_cors_xss_debug.md` | Разбор ошибок сторонних объяснений по CORS `8.3`. |
+| `./exported_chats/ag_85df8745_lab_8_3_report.md` | Финальный код и отчет по CORS `8.3` с обходом HTTPS-First. |
+| `./exported_chats/codex_2026-11-11_01a1cbb6_xss_style_and_6_24.md` | Разбор XSS и промптов (`6.8`, `6.22`-`6.24`). |
+| `./exported_chats/codex_2026-11-13_01a1d636_xss_6_24_6_25.md` | Подсказка по `6.24` (`Ctrl+L`) и условие `6.25`. |
+| `./exported_chats/codex_2026-11-13_01a1d63c_xss_6_25.md` | Начальный запрос по `6.25`. |
+| `./exported_chats/codex_2026-11-14_01a1d6f9_split_reports.md` | Разделение отчетов № 1, № 2, № 3 и редактура (`1.1-11.13`). |
+| `./exported_chats/codex_2026-11-23_01a20795_report3_paid_toc.md` | Пересборка отчета № 3 и раздел платных лаб (`2.18, 3.5, 6.25, 6.26, 7.9, 9.6, 9.7, 8.3`). |
+| `./exported_chats/codex_2026-11-29_01a2266d_missing_labs_audit.md` | Аудит невыполненных и платных лаб. |
+| `./exported_chats/codex_2026-12-06_01a24c69_cors_8_3.md` | Разбор по CORS `8.3`. |
+| `./exported_chats/codex_2026-12-06_01a24c6e_cors_daybreak.md` | Запрос с эксплойтом `8.3`. |
+| `./exported_chats/codex_2026-12-06_01a24c6e_cors_daybreak2.md` | Повторный запрос без URL по `8.3`. |
 
 ### Пакет движка (`./site_checker/`)
 
@@ -175,5 +204,5 @@
 
 ### 5.3. Что передать другой LLM-модели
 
-- Для реализации проверок Блоков 1-11: нужный файл из `./site_checker/topics/*.py`, `./site_checker/topics/_base.py`, `./site_checker/models.py`, `./site_checker/client.py`, `./site_checker/diff.py`, нужные разделы `./ALL_LABS_SOLUTIONS.md` и ваш `./audit_config.json`.
+- Для реализации проверок Блоков 1-11: нужный файл из `./site_checker/topics/*.py`, `./site_checker/topics/_base.py`, `./site_checker/models.py`, `./site_checker/client.py`, `./site_checker/diff.py`, нужные разделы `./ALL_LABS_SOLUTIONS.md` (или конкретные чаты из `./exported_chats/`) и ваш `./audit_config.json`.
 - Для выноса остальных 20 тем до всех 273 лаб дополнительно: `./site_checker/topics/additional_topics.py`, `./site_checker/topics/__init__.py`, `./site_checker/config.py`, `./PORTSWIGGER_ALL_273_LABS.md` и `./tests/test_site_checker.py`.

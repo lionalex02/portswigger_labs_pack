@@ -65,7 +65,7 @@ for _num, _name, _url, _count in ADDITIONAL_SITE_TOPICS:
             report_block=None,
             title=_name,
             site_url=_url,
-            summary=f"Additional PortSwigger topic ({_count} labs) cataloged in ./PORTSWIGGER_ALL_273_LABS.md.",
+            summary=f"Additional PortSwigger topic ({_count} labs) cataloged in exported_chats/artifact_portswigger_all_topics_and_labs.md.",
             checks=(_chk,),
         )
     )
